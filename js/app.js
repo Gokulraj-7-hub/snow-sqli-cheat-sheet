@@ -153,14 +153,27 @@ function filterContent() {
 function enhanceCodeBlocks() {
   document.querySelectorAll(".code").forEach(block => {
     if (block.querySelector(".copy-btn")) return;
+
     const btn = document.createElement("button");
     btn.className = "copy-btn";
     btn.innerText = "Copy";
+
     btn.onclick = () => {
-      navigator.clipboard.writeText(block.innerText);
+      // Clone node to avoid modifying DOM
+      const clone = block.cloneNode(true);
+
+      // Remove the copy button from clone
+      const copyBtn = clone.querySelector(".copy-btn");
+      if (copyBtn) copyBtn.remove();
+
+      // Copy only payload text
+      const text = clone.innerText.trim();
+      navigator.clipboard.writeText(text);
+
       btn.innerText = "✓";
       setTimeout(() => btn.innerText = "Copy", 1000);
     };
+
     block.appendChild(btn);
   });
 }
