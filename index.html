@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SNOW SQLi Cheat Sheet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <h1>❄️ SNOW SQL Injection Cheat Sheet</h1>
+  <p>Payloads • Why they work • Warnings • Real-world usage</p>
+
+  <div class="toggles">
+    <button onclick="toggleCRT()">CRT</button>
+    <button onclick="toggleMatrix()">Matrix</button>
+  </div>
+</header>
+
+<section class="controls">
+  <input id="searchBox"
+         placeholder="Search payloads, headings, explanations…"
+         onkeyup="filterContent()">
+</section>
+
+<section class="db-buttons">
+  <button onclick="showDB('mysql')">MySQL</button>
+  <button onclick="showDB('postgres')">PostgreSQL</button>
+  <button onclick="showDB('mssql')">MSSQL</button>
+  <button onclick="showDB('sqlite')">SQLite</button>
+  <button onclick="showDB('oracle')">Oracle</button>
+  <button onclick="showDB('mongo')">MongoDB</button>
+</section>
+
+<main id="content" class="content">
+  <p class="hint">⬆ Select a database or swipe left/right on mobile</p>
+</main>
+
+<footer>
+  <p>Educational use only • SNOW Security Lab</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
